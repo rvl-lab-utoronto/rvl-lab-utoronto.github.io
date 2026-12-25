@@ -51,6 +51,13 @@ function cleanupBibEntry(bibtexPassed) {
   return bibtex;
 }
 
+function formatBibtex({ entryType, citationKey, entryTags }) {
+  const fields = Object.entries(entryTags).map(
+    ([key, value]) => `  ${key.toLowerCase()} = {${value}}`
+  );
+  return `@${entryType.toLowerCase()}{${citationKey},\n${fields.join(',\n')}\n}`;
+}
+
 function parseEntry(entry) {
   const parsed = bibtexParse.toJSON(cleanupBibEntry(entry['bibtex']))[0];
   if (!parsed?.entryTags) {
@@ -60,6 +67,7 @@ function parseEntry(entry) {
   const title = tags['title'] ?? '';
   return {
     ...entry,
+    bibtex: formatBibtex(parsed),
     tags: entry['tags'] ?? [],
     title,
     author: convertAuthorList(tags['author'] ?? ''),

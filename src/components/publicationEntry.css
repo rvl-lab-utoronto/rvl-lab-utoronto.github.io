@@ -51,6 +51,8 @@
   font-weight:300;
   font-size: 15px;
   font-family: var(--monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .publication-tag{
   display:inline-block;

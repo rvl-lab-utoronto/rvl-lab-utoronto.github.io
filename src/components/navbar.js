@@ -2,6 +2,7 @@ import React,{Component} from 'react'
 import './navbar.css';
 import {pages} from "../util/pages"
 import {Link} from "react-router-dom";
+import { pagePath, stripTrailingSlash } from "../data/pageMeta";
 import { dataSocials } from '../data/socials';
 import rvl_logo from '../assets/RVL-icon.png';
 
@@ -14,7 +15,8 @@ export class Navbar extends Component {
     this.firstOpen = true;
     this.state={open:false}
   }
-  handlePageChange = (currentLink) => {
+  handlePageChange = (pathname) => {
+    const currentLink = stripTrailingSlash(pathname);
     let currentPage = this.getCurrentPageName(currentLink);
     this.setState({currentLink:currentLink, currentName: currentPage["title"], open:false})
   }
@@ -119,7 +121,7 @@ export class Navbar extends Component {
 class NavbarLink extends Component {
   render(){
     return(
-      <Link to={this.props.link} className={"navbar-link-text " + (this.props.selected?"navbar-link-text-selected":"")}>{this.props.title}</Link>
+      <Link to={pagePath(this.props.link)} className={"navbar-link-text " + (this.props.selected?"navbar-link-text-selected":"")}>{this.props.title}</Link>
     )
   }
 }
@@ -127,7 +129,7 @@ class NavbarLink extends Component {
 class NavbarLinkMobile extends Component {
   render(){
     return(
-      <Link to={this.props.link} className={"navbar-link-text-mobile " + (this.props.selected?"navbar-link-text-selected-mobile":"")}>{this.props.title}</Link>
+      <Link to={pagePath(this.props.link)} className={"navbar-link-text-mobile " + (this.props.selected?"navbar-link-text-selected-mobile":"")}>{this.props.title}</Link>
     )
   }
 }

@@ -39,7 +39,7 @@ async function loadSource(relativePath) {
   }
 }
 
-const { pageMeta, siteName, siteUrl, metaForPath } = await loadSource("src/data/pageMeta.js");
+const { pageMeta, siteName, siteUrl, metaForPath, pagePath } = await loadSource("src/data/pageMeta.js");
 const { dataBlog } = await loadSource("src/data/blogs.js");
 const { dataProjects } = await loadSource("src/data/projects.js");
 const { dataPublications } = await loadSource("src/data/publications.js");
@@ -135,7 +135,6 @@ function renderMarkdown(markdown, baseUrl) {
   return sanitizeHtml(html, { baseUrl });
 }
 
-const pagePath = (route) => (route === "/" ? "/" : `${route}/`);
 const canonicalUrl = (route) => siteUrl + pagePath(route);
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

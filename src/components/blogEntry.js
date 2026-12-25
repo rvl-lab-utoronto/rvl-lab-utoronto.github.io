@@ -1,6 +1,7 @@
 import React,{Component} from 'react'
 import './blogEntry.css';
 import {Link} from "react-router-dom";
+import { pagePath } from "../data/pageMeta";
 import ReactMarkdown from 'react-markdown'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
@@ -22,7 +23,7 @@ export class BlogEntry extends Component {
       <hr/>
     </>
     if(this.props.blog.asset!==undefined && this.props.blog.asset!=="" && this.props.blog.webLocation!==undefined && this.props.blog.webLocation!==""){
-      return <Link className="blog-entry-link" to={"/blog/"+this.props.blog.webLocation}>
+      return <Link className="blog-entry-link" to={pagePath("/blog/"+this.props.blog.webLocation)}>
         {children}
       </Link>
     } else if (this.props.blog.link!==undefined && this.props.blog.link!==""){

@@ -44,13 +44,19 @@ export const pageMeta = [
   },
 ];
 
+// GitHub Pages serves each route from <route>/index.html and 301-redirects the slash-less URL,
+// so links must point at the trailing-slash form.
+export const pagePath = (route) => (route === "/" ? "/" : `${route.replace(/\/+$/, "")}/`);
+
+export const stripTrailingSlash = (path) => (path.length > 1 ? path.replace(/\/+$/, "") : path);
+
 export function formatTitle(title) {
   return title.includes(siteName) ? title : `${title} | ${siteName}`;
 }
 
 // Title and description for any route, including /blog/<webLocation> and /research/<webLocation>.
 export function metaForPath(pathname, dataBlog, dataProjects) {
-  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const path = stripTrailingSlash(pathname);
   const page = pageMeta.find((p) => p.link === path);
   if (page) {
     return { title: formatTitle(page.seoTitle), description: page.description };

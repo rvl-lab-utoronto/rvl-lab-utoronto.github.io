@@ -2,6 +2,7 @@ import React,{Component} from 'react'
 import './sidebar.css';
 import {pages} from "../util/pages"
 import {Link} from "react-router-dom";
+import { pagePath, stripTrailingSlash } from "../data/pageMeta";
 
 export class Sidebar extends Component {
   constructor() {
@@ -11,7 +12,8 @@ export class Sidebar extends Component {
     this.state = {open: false, currentLink: "", currentName: ""}
     this.firstOpen = true;
   }
-  handlePageChange = (currentLink) => {
+  handlePageChange = (pathname) => {
+    const currentLink = stripTrailingSlash(pathname);
     let currentPage = this.getCurrentPageName(currentLink);
     this.setState({currentLink:currentLink, currentName: currentPage["title"]})
   }
@@ -46,7 +48,7 @@ export class Sidebar extends Component {
 class SidebarLink extends Component {
   render(){
     return(
-      <Link to={this.props.link} className={"sidebar-width sidebar-link-text " + (this.props.selected?"sidebar-link-text-selected":"")}>{this.props.title}</Link>
+      <Link to={pagePath(this.props.link)} className={"sidebar-width sidebar-link-text " + (this.props.selected?"sidebar-link-text-selected":"")}>{this.props.title}</Link>
     )
   }
 }

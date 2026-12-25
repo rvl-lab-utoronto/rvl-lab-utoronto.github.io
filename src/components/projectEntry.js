@@ -1,6 +1,7 @@
 import React,{Component} from 'react'
 import './projectEntry.css';
 import {Link} from "react-router-dom";
+import { pagePath } from "../data/pageMeta";
 import { BlogEntryPage } from './blogEntry';
 
 export default class ProjectEntry extends Component {
@@ -17,7 +18,7 @@ export default class ProjectEntry extends Component {
     if(this.props.project.link!==undefined && this.props.project.link!==""){
       return <a href={this.props.project.link} className="no-decoration">{children}</a>
     } else if (this.props.project.asset!==undefined && this.props.project.asset!=="" && this.props.project.webLocation!==undefined && this.props.project.webLocation!==""){
-      return <Link className="no-decoration" to={"/research/"+this.props.project.webLocation}>
+      return <Link className="no-decoration" to={pagePath("/research/"+this.props.project.webLocation)}>
         {children}
       </Link>
     } else {

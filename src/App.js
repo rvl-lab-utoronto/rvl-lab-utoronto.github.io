@@ -10,7 +10,7 @@ import { dataBlog } from './data/blogs';
 import { BlogEntryPage } from './components/blogEntry';
 import { dataProjects } from './data/projects';
 import { ProjectEntryPage } from './components/projectEntry';
-import { metaForPath } from './data/pageMeta';
+import { metaForPath, stripTrailingSlash } from './data/pageMeta';
 
 function App() {
   const navbarRef = React.useRef();
@@ -107,7 +107,7 @@ function App() {
             })}
             
         
-             {!location.pathname.includes("404.html") && !location.pathname.includes("/?/") && !validRoutes.includes(location.pathname) && (
+             {!location.pathname.includes("404.html") && !location.pathname.includes("/?/") && !validRoutes.includes(stripTrailingSlash(location.pathname)) && (
   <Route path="*" element={<Error404 />} />
             )}
 

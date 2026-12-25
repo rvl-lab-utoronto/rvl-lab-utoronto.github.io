@@ -249,24 +249,7 @@ export const dataPublications = [
     "code": "",
     "description":"",
   },
-  {
-    "bibtex":`
-      @article{skreta2023errors,
-        title   = {Errors are Useful Prompts: Instruction Guided Task Programming with Verifier-Assisted Iterative Prompting},
-        author  = {Marta Skreta and Naruki Yoshikawa and Sebastian Arellano-Rubach and Zhi Ji and Lasse Bjørn Kristensen and Kourosh Darvish and Alán Aspuru-Guzik and Florian Shkurti and Animesh Garg},
-        journal = {arXiv},
-        year    = {2023}
-      }
-    `,
-    "tags":['lab automation robotics', 'task and motion planning'],
-    "thumbnail":"/assets/publication-thumbnails/Errors are Useful Prompts Instruction Guided Task Programming with Verifier-Assisted.webp",
-    "video": "",
-    "html": "https://arxiv.org/abs/2303.14100",
-    "project": "",
-    "code": "",
-    "description":"",
-  },
-  {
+    {
     "bibtex":`
     @inproceedings{tan2025searchtta,
       title        = {Search-TTA: A Multimodal Test-Time Adaptation Framework for Visual Search in the Wild},

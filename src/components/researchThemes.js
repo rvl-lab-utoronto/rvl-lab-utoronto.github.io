@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import './researchThemes.css';
 import { Link } from 'react-router-dom';
+import { pagePath } from '../data/pageMeta';
 import { dataResearchThemes, dataApplicationAreas } from '../data/researchThemes.js';
 
 export default class ResearchThemes extends Component {
@@ -58,7 +59,7 @@ class ResearchThemeComponent extends Component {
     return (
       <div className={'research-themes-box'}>
         <h3>
-          <Link to={this.props.theme.web}>{this.props.theme.title}</Link>
+          <Link to={pagePath(this.props.theme.web)}>{this.props.theme.title}</Link>
         </h3>
         {this.props.themes.map((data, i) => {
           return <p key={i}>{data}</p>;
