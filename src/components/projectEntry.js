@@ -2,7 +2,6 @@ import React,{Component} from 'react'
 import './projectEntry.css';
 import {Link} from "react-router-dom";
 import { pagePath } from "../data/pageMeta";
-import { BlogEntryPage } from './blogEntry';
 
 export default class ProjectEntry extends Component {
   render(){
@@ -24,11 +23,5 @@ export default class ProjectEntry extends Component {
     } else {
       return <div className="no-hover">{children}</div>
     }
-  }
-}
-
-export class ProjectEntryPage extends Component {
-  render(){
-   return <BlogEntryPage key={this.props.key} src={this.props.src} removeExtraSpace/>
   }
 }

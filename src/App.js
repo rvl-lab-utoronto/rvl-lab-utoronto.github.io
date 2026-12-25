@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Route, Routes, BrowserRouter, useLocation } from 'react-router-dom';
 import { TransitionGroup, CSSTransition } from 'react-transition-group';
 import ScrollToTop from "./components/scrollToTop";
@@ -7,10 +7,12 @@ import Error404 from './pages/error404';
 import { Navbar, NavbarSpace } from './components/navbar';
 import Footer from "./components/footer";
 import { dataBlog } from './data/blogs';
-import { BlogEntryPage } from './components/blogEntry';
 import { dataProjects } from './data/projects';
-import { ProjectEntryPage } from './components/projectEntry';
 import { metaForPath, stripTrailingSlash } from './data/pageMeta';
+import lazyWithReload from './util/lazyWithReload';
+
+const BlogEntryPage = lazyWithReload(() => import('./components/blogEntryPage'), 'BlogEntryPage');
+const ProjectEntryPage = lazyWithReload(() => import('./components/blogEntryPage'), 'ProjectEntryPage');
 
 function App() {
   const navbarRef = React.useRef();
@@ -69,12 +71,14 @@ function App() {
                     element={
                       <div style={{ position: "absolute", right: 0, left: 0, bottom: 0, top: 0 }}>
                         <div style={{ minHeight: "100vh" }}>
-                          <BlogEntryPage
-                            key={index}
-                            articleData={blog.articleData}
-                            distill={distill}
-                            src={`${process.env.PUBLIC_URL}/${blog.asset}`}
-                          />
+                          <Suspense fallback={null}>
+                            <BlogEntryPage
+                              key={index}
+                              articleData={blog.articleData}
+                              distill={distill}
+                              src={`${process.env.PUBLIC_URL}/${blog.asset}`}
+                            />
+                          </Suspense>
                         </div>
                         {!distill && <Footer />}
                       </div>
@@ -82,7 +86,7 @@ function App() {
                   />
                 );
               }
-              //return null;
+              return null;
             })}
             
             
@@ -95,7 +99,9 @@ function App() {
                     element={
                       <div style={{ position: "absolute", right: 0, left: 0, bottom: 0, top: 0 }}>
                         <div style={{ minHeight: "100vh" }}>
-                          <ProjectEntryPage src={`${process.env.PUBLIC_URL}/${project.asset}`} />
+                          <Suspense fallback={null}>
+                            <ProjectEntryPage src={`${process.env.PUBLIC_URL}/${project.asset}`} />
+                          </Suspense>
                         </div>
                         <Footer />
                       </div>
@@ -103,7 +109,7 @@ function App() {
                   />
                 );
               }
-              //return null;
+              return null;
             })}
             
         

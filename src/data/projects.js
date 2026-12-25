@@ -36,7 +36,7 @@ export const dataProjects = [
     "webLocation":"robotics-for-chemistry-and-biology-lab-automation",
   },
   {
-    "title":"Field robotics \& environmental monitoring",
+    "title":"Field robotics & environmental monitoring",
     "description":"",
     "image":"assets/project-assets/webp-images/placeholder1.webp",
     "asset":"assets/project-assets/pages/field-robotics.md",

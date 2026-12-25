@@ -27,7 +27,7 @@ export const dataResearchThemes = [
       "web": "/research/safe-robot-learning"
   },
   {
-    "title": "3D vision \& generative models for simulation",
+    "title": "3D vision & generative models for simulation",
     "content": [ /*
       "safe exploration in reinforcement learning",
       "physical adversarial examples in robotics",

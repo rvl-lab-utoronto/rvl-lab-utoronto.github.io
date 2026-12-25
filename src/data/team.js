@@ -167,7 +167,7 @@ export const dataTeam = {
     {
       "name":"Qi Chen",
       "image":"assets/team/qi_chen_1.webp",
-      "description":"statistical learning theory, transfer learning, meta-learning <div><b>next: Assistant Professor, ML Group, Aalto University \& ELLIS</b></div>",
+      "description":"statistical learning theory, transfer learning, meta-learning <div><b>next: Assistant Professor, ML Group, Aalto University & ELLIS</b></div>",
       "website":"https://livreq.github.io/",
       // "email":"",
       // "linkedIn":"",
@@ -298,7 +298,7 @@ export const dataTeam = {
   },
   ],
 
-  "alumni: research associates \& visitors":[
+  "alumni: research associates & visitors":[
     {
       "name":"Alina Böhm",
       "image":"assets/team/alina-bohm.webp",

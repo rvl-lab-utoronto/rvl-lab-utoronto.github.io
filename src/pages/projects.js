@@ -2,11 +2,6 @@ import React,{Component} from 'react'
 import {dataProjects} from "../data/projects"
 import ProjectEntry from '../components/projectEntry';
 
-const breakpointColumnsObj = {
-  default: 3,
-  985: 2,
-  600: 1,
-};
 
 export default class Projects extends Component {
   render(){
